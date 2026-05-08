@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesuatu buat Kamu</title>
+    <style>
+        body {
+            background-color: #fce4ec; /* Pink pastel lembut */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .kartu {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 350px;
+            border: 2px solid #f8bbd0;
+        }
+
+        #emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        #pesan {
+            color: #ad1457;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-size: 16px;
+            min-height: 60px;
+        }
+
+        button {
+            background-color: #ff80ab;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(255, 128, 171, 0.3);
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background-color: #f06292;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="kartu">
+        <div id="emoji">🌸</div>
+        <h1 id="judul">Hai Kamu...</h1>
+        <p id="pesan">Aku mungkin nggak pinter ngomong atau dengerin cerita, tapi aku buatin ini khusus buat kamu. Klik tombol di bawah ya.</p>
+        <button onclick="kirimSemangat()">Ambil Semangat</button>
+    </div>
+
+    <script>
+        function kirimSemangat() {
+            const daftarPesan = [
+                "Apapun yang kamu rasain sekarang, itu valid. Istirahat ya kalau capek. ✨",
+                "Kamu nggak harus selalu kuat kok. Nggak apa-apa kalau lagi mau sedih dulu.",
+                "Cuma mau bilang, kamu itu berharga. Banget. 🌻",
+                "Senyum dikit dong, nanti duniamu ikutan cerah lagi. 😊",
+                "Satu langkah kecil hari ini sudah cukup. Kamu hebat!",
+                "Minum air putih yang banyak ya, jangan lupa makan juga! 🧸",
+                "Jangan terlalu keras sama diri sendiri, kamu sudah berusaha yang terbaik."
+            ];
+
+            const daftarEmoji = ["🌸", "🌷", "🌻", "🌺", "🌼", "🌹", "🧸", "🌈", "☁️"];
+
+            const acakPesan = daftarPesan[Math.floor(Math.random() * daftarPesan.length)];
+            const acakEmoji = daftarEmoji[Math.floor(Math.random() * daftarEmoji.length)];
+
+            document.getElementById('pesan').innerText = acakPesan;
+            document.getElementById('emoji').innerText = acakEmoji;
+            document.getElementById('judul').innerText = "Semangat!";
+            
+            const emojiElement = document.getElementById('emoji');
+            emojiElement.style.transform = "scale(1.3)";
+            setTimeout(() => { emojiElement.style.transform = "scale(1)"; }, 200);
+        }
+    </script>
+
+</body>
+</html>
